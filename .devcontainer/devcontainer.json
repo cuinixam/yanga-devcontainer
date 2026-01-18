@@ -1,0 +1,28 @@
+{
+  "name": "Yanga Dev Container (Local Test)",
+  
+  // Use the locally built image
+  "image": "localhost/cuinixam/yanga-dev:latest",
+  
+  // Mount the workspace
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  
+  // Run as the devuser
+  "remoteUser": "devuser",
+  
+  // Optional: Install VS Code extensions in the container
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  },
+  
+  // Post-create command to verify the setup
+  "postCreateCommand": "python --version && clang --version && which yanga"
+}

@@ -13,6 +13,7 @@ RUN apk update && apk add --no-cache \
     gcc \
     g++ \
     clang \
+    clang-dev \
     make \
     cmake \
     ninja \
