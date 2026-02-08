@@ -1,35 +1,46 @@
-# Use official Python 3.13 Alpine image for minimal size with latest Python
-FROM python:3.13-alpine
+# Ubuntu-based image with Python 3.13, Python 3.11, and build tools
+FROM ubuntu:24.04
 
 # Set labels for metadata
 LABEL maintainer="cuinixam"
-LABEL description="Minimal development image with C/C++ build tools, Python 3.13, pypeline-runner, and yanga"
+LABEL description="Development image with C/C++ build tools, Python 3.11 & 3.13, pypeline-runner, and yanga"
 
-# Install build essentials and C/C++ development tools
-RUN apk update && apk add --no-cache \
+# Avoid interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install Python 3.13, Python 3.11, and build tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    software-properties-common \
+    && add-apt-repository -y ppa:deadsnakes/ppa \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+    # Python versions
+    python3.13 \
+    python3.13-venv \
+    python3.11 \
+    python3.11-venv \
     # Version control
     git \
     # C/C++ compilers and tools
     gcc \
     g++ \
     clang \
-    clang-dev \
     make \
     cmake \
-    ninja \
+    ninja-build \
     cppcheck \
-    # Additional utilities (musl-dev needed for C/C++ compilation)
-    musl-dev \
+    # Additional utilities
     bash \
     ca-certificates \
-    && rm -rf /var/cache/apk/*
+    && rm -rf /var/lib/apt/lists/*
 
-# Install pipx for root user
-RUN python3 -m pip install --no-cache-dir pipx
+# Set Python 3.13 as default and install pip/pipx
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.13 1 \
+    && python3 -m ensurepip --upgrade \
+    && python3 -m pip install --no-cache-dir pipx
 
 # Create a non-root user for better security
-RUN addgroup -g 1000 devuser && \
-    adduser -D -u 1000 -G devuser devuser
+RUN useradd -m -s /bin/bash devuser
 
 # Switch to non-root user
 USER devuser

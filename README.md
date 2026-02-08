@@ -1,6 +1,6 @@
 # Yanga Development Docker Image
 
-Minimal Alpine-based Docker image with C/C++ build tools and Python to build YANGA projects.
+Ubuntu-based Docker image with C/C++ build tools, Python 3.11 & 3.13 to build YANGA projects.
 
 ## Quick Start
 
@@ -19,6 +19,7 @@ docker run -it --rm -v $(pwd):/workspace -w /workspace cuinixam/yanga-dev:latest
 
 See the [Dockerfile](Dockerfile) for details. Includes:
 - Python 3.13 (pip, pipx, pypeline-runner, yanga)
+- Python 3.11 (available as `python3.11`)
 - C/C++: gcc, g++, clang
 - Build tools: cmake, ninja, make, cppcheck
 - Git
@@ -37,7 +38,11 @@ Create `.devcontainer/devcontainer.json`:
 ## Building Locally
 
 ```bash
+# Using Docker
 docker build -t yanga-dev:local .
+
+# Using Podman
+podman build -t localhost/cuinixam/yanga-dev:latest .
 ```
 
 ## GitHub Actions Setup
