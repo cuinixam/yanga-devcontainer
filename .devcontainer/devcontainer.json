@@ -8,8 +8,8 @@
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   
-  // Run as the devuser
-  "remoteUser": "devuser",
+  // Run as ubuntu user (UID 1000 - matches Podman on Windows)
+  "remoteUser": "ubuntu",
   
   // Install VS Code extensions in the container
   "customizations": {

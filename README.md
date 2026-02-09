@@ -2,6 +2,8 @@
 
 Ubuntu-based Docker image with C/C++ build tools, Python 3.11 & 3.13 to build YANGA projects.
 
+Uses the `ubuntu` user (UID 1000) for compatibility with Podman on Windows.
+
 ## Quick Start
 
 ```bash

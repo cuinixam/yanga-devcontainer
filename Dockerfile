@@ -39,17 +39,14 @@ RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.13 1
     && python3 -m ensurepip --upgrade \
     && python3 -m pip install --no-cache-dir pipx
 
-# Create a non-root user for better security
-RUN useradd -m -s /bin/bash devuser
+# Switch to ubuntu user (UID 1000 - matches Podman on Windows)
+USER ubuntu
+WORKDIR /home/ubuntu
 
-# Switch to non-root user
-USER devuser
-WORKDIR /home/devuser
+# Update PATH for ubuntu user to include pipx binaries
+ENV PATH="/home/ubuntu/.local/bin:${PATH}"
 
-# Update PATH for devuser to include pipx binaries
-ENV PATH="/home/devuser/.local/bin:${PATH}"
-
-# Install pypeline-runner and yanga via pipx as devuser
+# Install pypeline-runner and yanga via pipx as ubuntu user
 RUN pipx install pypeline-runner && \
     pipx install yanga
 
