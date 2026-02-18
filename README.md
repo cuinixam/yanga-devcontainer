@@ -20,8 +20,8 @@ docker run -it --rm -v $(pwd):/workspace -w /workspace cuinixam/yanga-dev:latest
 ## What's Inside
 
 See the [Dockerfile](Dockerfile) for details. Includes:
-- Python 3.13 (pip, pipx, pypeline-runner, yanga)
-- Python 3.11 (available as `python3.11`)
+- Python 3.11 (default, pip, pipx, pypeline-runner, yanga)
+- Python 3.13 (available as `python3.13`)
 - C/C++: gcc, g++, clang
 - Build tools: cmake, ninja, make, cppcheck
 - Git

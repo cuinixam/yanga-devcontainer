@@ -1,9 +1,9 @@
-# Ubuntu-based image with Python 3.13, Python 3.11, and build tools
+# Ubuntu-based image with Python 3.11 (default), Python 3.13, and build tools
 FROM ubuntu:24.04
 
 # Set labels for metadata
 LABEL maintainer="cuinixam"
-LABEL description="Development image with C/C++ build tools, Python 3.11 & 3.13, pypeline-runner, and yanga"
+LABEL description="Development image with C/C++ build tools, Python 3.11 (default) & 3.13, pypeline-runner, and yanga"
 
 # Avoid interactive prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
@@ -34,8 +34,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Set Python 3.13 as default and install pip/pipx
-RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.13 1 \
+# Set Python 3.11 as default and install pip/pipx
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 \
     && python3 -m ensurepip --upgrade \
     && python3 -m pip install --no-cache-dir pipx
 
